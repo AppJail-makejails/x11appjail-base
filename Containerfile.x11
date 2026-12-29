@@ -1,27 +1,27 @@
 ARG FREEBSD_RELEASE
 
-FROM ghcr.io/appjail-makejails/base:${FREEBSD_RELEASE} AS builder
+#FROM ghcr.io/appjail-makejails/base:${FREEBSD_RELEASE} AS builder
 
-ARG PORTS_GIT=https://git.freebsd.org/ports.git
+#ARG PORTS_GIT=https://git.freebsd.org/ports.git
 
-RUN set -xe; \
-    \
-    umask 0022; \
-    \
-    pkg update; \
-    pkg install FreeBSD-set-base-jail git-tiny
+#RUN set -xe; \
+#    \
+#    umask 0022; \
+#    \
+#    pkg update; \
+#    pkg install FreeBSD-set-base-jail git-tiny
 
-RUN git clone --depth 1 "${PORTS_GIT}" /usr/ports
+#RUN git clone --depth 1 "${PORTS_GIT}" /usr/ports
 
-WORKDIR /usr/ports
+#WORKDIR /usr/ports
 
-COPY build.sh /build.sh
+#COPY build.sh /build.sh
 
-RUN chmod +x /build.sh
+#RUN chmod +x /build.sh
 
-RUN /build.sh x11-wm/fastcompmgr
+#RUN /build.sh x11-wm/fastcompmgr
 
-RUN pkg repo /tmp/pkg-out
+#RUN pkg repo /tmp/pkg-out
 
 FROM ghcr.io/appjail-makejails/base:${FREEBSD_RELEASE}
 
@@ -34,10 +34,10 @@ LABEL org.opencontainers.image.title="x11appjail base image" \
     org.opencontainers.image.vendor="DtxdF" \
     org.opencontainers.image.authors="Jesús Daniel Colmenares Oviedo <dtxdf@disroot.org>"
 
-COPY --from=builder /tmp/pkg-out/ /tmp/local-repo
+#COPY --from=builder /tmp/pkg-out/ /tmp/local-repo
 
-RUN mkdir -p /usr/local/etc/pkg/repos
-RUN printf 'local: {\n  url: "file:///tmp/local-repo",\n  priority: 1,\n  enabled: yes\n}\n' > /usr/local/etc/pkg/repos/local.conf
+#RUN mkdir -p /usr/local/etc/pkg/repos
+#RUN printf 'local: {\n  url: "file:///tmp/local-repo",\n  priority: 1,\n  enabled: yes\n}\n' > /usr/local/etc/pkg/repos/local.conf
 
 RUN set -xe; \
     \
